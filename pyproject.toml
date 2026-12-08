@@ -3,7 +3,7 @@ name = "ubigeos-peru"
 version = "0.2.3"
 description = "Librería de Python que convierte códigos de ubigeo en su correspondiente departamento, provincia o distrito, y viceversa, además de información suplementaria."
 readme = "README.md"
-requires-python = ">=3.9,<3.13"
+requires-python = ">=3.9"
 authors = [{ name = "Michael Suárez", email = "a20180264@pucp.edu.pe" }]
 keywords = [
   "ubigeo",
@@ -12,6 +12,9 @@ keywords = [
   "provincias",
   "distritos",
   "enaho",
+  "open-data",
+  "pandas",
+  "polars"
 ]
 license = "MIT"
 dependencies = ["narwhals>=2.21.0", "orjson", "rapidfuzz"]
