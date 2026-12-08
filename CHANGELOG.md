@@ -1,3 +1,23 @@
+## [0.2.4] - 2026-12-08
+
+### 📚 Documentation
+
+- Añade bagdes al README, un ejemplo rápido y simplifica documentación posterior
+- Añade project.urls a pyproject.toml
+- Cambia correo de contacto en pyproject.toml
+- Mejora parafraseo en ejemplo rápido
+
+### ⚙️ Miscellaneous Tasks
+
+- Actualizar dependencias en el lock
+- Quitar archivos y dependencias dev no utilizadas
+- Añade soporte para Python >3.13 y añade palabras clave
+- Añade workflow de test para varias versiones de Python
+- Borra ci.yml para separar responsabilidades
+- Añade grupo de dependencias test
+- Test.yml corre con grupo de test
+- Añade soporte para Python 3.10
+
 ## [0.2.3] - 2026-08-12
 
 ### 🐛 Bug Fixes
