@@ -1,5 +1,4 @@
-import math
-
+import pandas as pd
 import pytest
 
 import ubigeos_peru as ubg
@@ -130,7 +129,7 @@ def test_get_distrito(db_mininter):
             or clean == "Pueblo Libre"
             or clean == "Inkawasi"
             or expected == "Santa Lucia"
-            or (isinstance(expected, float) and math.isnan(expected))
+            or pd.isna(expected)
         ):
             continue
         assert clean.upper() == str(expected).upper()
