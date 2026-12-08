@@ -56,13 +56,13 @@ ignore = ["E501"]
 dev = [
   "fastexcel>=0.12.1",
   "natsort>=8.4.0",
-  "polars>=1.8.2",
-  "pyarrow>=17.0.0",
   "pytest>=8.3.5",
   "xlrd>=2.0.2",
   "beautifulsoup4>=4.14.2",
-  "mkdocs-material>=9.6.23",
   "ruff>=0.16.1",
+]
+test = [
+    "pandas>=2.3.3",
 ]
 
 [project.urls]
