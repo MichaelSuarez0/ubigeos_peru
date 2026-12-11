@@ -1,4 +1,5 @@
-import orjson
+import json
+
 from _utils import (
     RESOURCES_PATH,
     eliminar_acentos,
@@ -12,7 +13,7 @@ def crear_equivalencias():
     equivalencias_full = {}
     for nivel in niveles:
         with open(RESOURCES_PATH / f"{nivel}.json", mode="rb") as f:
-            existing_dict = orjson.loads(f.read())
+            existing_dict = json.loads(f.read())
 
         values = existing_dict["inei"].values()
         equivalencias = {eliminar_acentos(v).upper(): v for v in values}

@@ -1,7 +1,6 @@
+import json
 from pathlib import Path
 from typing import Any, Literal
-
-import orjson
 
 # Configuración de recursos
 RESOURCE_DIR = Path(__file__).parent.parent / "resources"
@@ -49,7 +48,7 @@ class ResourceManager:
             file_path = RESOURCE_DIR / _RESOURCE_FILES[resource_name]
             try:
                 with open(file_path, "rb") as f:
-                    resource_data = orjson.loads(f.read())
+                    resource_data = json.loads(f.read())
                     cls._loaded[resource_name] = resource_data
             except FileNotFoundError as e:
                 raise FileNotFoundError(f"Recurso no encontrado: {file_path}") from e

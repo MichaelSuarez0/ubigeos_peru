@@ -1,19 +1,46 @@
 import importlib.util
+import json
 import os
 import pprint
+import subprocess
 import sys
 import unicodedata
 from pathlib import Path
 from typing import Literal
 
-import black
-import orjson
 from natsort import natsorted
 
 SCRIPT_DIR = Path(__file__).parent
 RESOURCES_PATH = SCRIPT_DIR.parent / "src" / "ubigeos_peru" / "resources"
 RESOURCES_READABLE_PATH = SCRIPT_DIR.parent / "resources_readable"
 DATABASES_PATH = SCRIPT_DIR.parent / "databases"
+
+
+def format_with_ruff(code: str, filename: str) -> str:
+    """Formatea código Python usando Ruff.
+
+    Lanza RuntimeError si Ruff no está disponible o falla.
+    """
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "ruff",
+            "format",
+            "--stdin-filename",
+            filename,
+            "-",
+        ],
+        input=code,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+
+    if result.returncode != 0:
+        raise RuntimeError(f"Ruff no pudo formatear {filename}:\n{result.stderr}")
+
+    return result.stdout
 
 
 def eliminar_acentos(texto: str) -> str:
@@ -80,7 +107,7 @@ def write_to_resources(
 ) -> None:
     output_path = RESOURCES_PATH / f"{variable_name}.json"
     with open(output_path, mode="wb") as f:
-        f.write(orjson.dumps(final_dict))
+        f.write(json.dumps(final_dict))
 
 
 def write_to_readable(
@@ -97,9 +124,9 @@ def write_to_readable(
 ) -> None:
     output_path = RESOURCES_READABLE_PATH / f"{variable_name}.py"
 
-    # Formateamos con Black
+    # Formateamos con Ruff
     code = f"{variable_name.upper()} = {repr(final_dict)}"
-    formatted_code = black.format_str(code, mode=black.FileMode())
+    formatted_code = format_with_ruff(code, str(output_path))
 
     with open(output_path, mode="w", encoding="utf-8") as f:
         f.write(formatted_code)
@@ -136,7 +163,7 @@ def update_to_resources(
 
     if os.path.exists(output_path):
         with open(output_path, mode="rb") as f:
-            existing_data = orjson.loads(f.read())
+            existing_data = json.loads(f.read())
 
         merged_dicts = deep_merge_dicts(existing_data, final_dict)
     else:
@@ -147,7 +174,7 @@ def update_to_resources(
     #     )
 
     with open(output_path, mode="wb") as f:
-        f.write(orjson.dumps(merged_dicts))
+        f.write(json.dumps(merged_dicts))
 
     print(f"[INFO] Se actualizó {variable_name} en resources")
 
@@ -188,14 +215,14 @@ def update_to_readable(
     for institucion, values in merged_dicts.items():
         merged_dicts[institucion] = dict(natsorted(values.items(), key=lambda x: x[0]))
 
-    # Formatear con black
+    # Formatear con Ruff
     code_str = f"{variable_name.upper()} = {pprint.pformat(merged_dicts)}"
-    formatted_code = black.format_str(code_str, mode=black.FileMode())
+    formatted_code = format_with_ruff(code_str, str(output_path))
 
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(formatted_code)
     print(f"[INFO] Se actualizó {variable_name} en resources_readable")
 
 
-# Note: when writing to readable format, remember to use this commdand in the terminal to pretty print:
-# black ubigeos_peru/resources_readable/{file}.py
+# Note: when writing to readable format, remember to use this command in the terminal to pretty print:
+# ruff format resources_readable/{file}.py

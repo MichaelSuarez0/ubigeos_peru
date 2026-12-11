@@ -1,6 +1,6 @@
+import json
 from collections import defaultdict
 
-import orjson
 from _utils import (
     RESOURCES_PATH,
     eliminar_acentos,
@@ -11,7 +11,7 @@ from _utils import (
 
 def read_dict(level: str):
     with open(RESOURCES_PATH / f"{level}.json", mode="r", encoding="utf-8") as f:
-        dictio = orjson.loads(f.read())
+        dictio = json.loads(f.read())
 
     return dictio
 
