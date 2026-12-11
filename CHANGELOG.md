@@ -1,3 +1,13 @@
+## [0.2.5] - 2026-12-11
+
+### 🐛 Bug Fixes
+
+- **(security)** Elimina orjson como dependencia y usa json (stdlib)
+
+### ⚙️ Miscellaneous Tasks
+
+- Reemplaza black por ruff para formatear dicts
+
 ## [0.2.4] - 2026-12-08
 
 ### 📚 Documentation
