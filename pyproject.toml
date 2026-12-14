@@ -17,7 +17,11 @@ keywords = [
   "polars",
 ]
 license = "MIT"
-dependencies = ["narwhals>=2.21.0", "rapidfuzz"]
+dependencies = [
+    "narwhals>=2.21.0",
+    "rapidfuzz",
+    "zensical>=0.0.2",
+]
 
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -57,6 +61,7 @@ dev = [
   "xlrd>=2.0.2",
   "beautifulsoup4>=4.14.2",
   "ruff>=0.16.1",
+  "ipykernel>=6.31.0",
 ]
 test = ["pandas>=2.3.3"]
 

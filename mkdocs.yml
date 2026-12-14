@@ -26,9 +26,10 @@ theme:
     - toc.follow
 
 nav:
-  - Home: index.md
-  - Tutorial:
-      - Introducción: tutorial_15_min.md
+  - Inicio: index.md
+  - ¿Qué es ubigeos_peru?: que-es-ubigeos-peru.md
+  - Getting started: getting-started.md
+  - API reference: api.md
 
 
 
