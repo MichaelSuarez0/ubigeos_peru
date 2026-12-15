@@ -69,7 +69,10 @@ dev = [
   "ipykernel>=6.31.0",
   "pydocstringformatter>=0.7.5",
 ]
-docs = ["zensical>=0.1.6; python_version >= '3.11'"]
+docs = [
+    "zensical>=0.1.6; python_version >= '3.11'",
+    "mkdocstrings-python>=2.0.11; python_version >= '3.11'",
+]
 test = ["pandas>=2.3.3"]
 
 [project.urls]

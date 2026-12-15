@@ -17,6 +17,30 @@ nav = [
   { "API reference" = "api.md" },
 ]
 
+[project.plugins.mkdocstrings]
+default_handler = "python"
+enable_inventory = true
+locale = "es"
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["src"]
+inventories = [
+  "https://docs.python.org/3/objects.inv",
+  "https://pandas.pydata.org/docs/objects.inv",
+]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+docstring_style = "numpy"
+docstring_section_style = "table"
+members_order = "source"
+show_source = true
+show_signature_annotations = true
+separate_signature = true
+show_root_heading = true
+show_root_full_path = false
+heading_level = 2
+filters = ["!^_"]
+
 # extra_css = ["stylesheets/extra.css"]
 # extra_javascript = ["javascripts/extra.js"]
 

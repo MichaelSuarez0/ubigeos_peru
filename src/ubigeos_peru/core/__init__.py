@@ -430,7 +430,7 @@ def get_ubigeo(
 
     Parameters
     ----------
-    nombre_ubicacion : str
+    ubicacion : str
         Nombre de la ubicación geográfica
     level : {"departamentos", "distritos", "provincias"}, optional
         Nivel administrativo de la ubicación (por defecto "departamentos").
