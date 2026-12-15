@@ -1,5 +1,5 @@
 """
-Interfaz pública de ubigeos_peru.core
+Interfaz pública de ubigeos_peru.core.
 
 Permite usar la librería con un import compacto:
 
@@ -11,7 +11,6 @@ Antes:
 >>> from ubigeos_peru import Ubigeo as ubg
 >>> ubg.get_departamento("150101")
 'Lima'
-
 """
 
 from __future__ import annotations
@@ -130,22 +129,9 @@ def get_departamento(
     3  170101      1  MADRE DE DIOS
     4  220101      0     SAN MARTIN
 
-     La función acepta como input Series de Pandas, pero también acepta valores individuales.
-     En ese sentido, los siguientes son válidos, pero no recomendados, ya que son más lentos
-     y menos intuitivos que pasar la Serie.
-
-     >>> df["DPTO"] = df["UBIGEO"].apply(get_departamento)
-     >>> df["DPTO"] = df["UBIGEO"].apply(
-     ...     lambda x: get_departamento(x, normalize = True)
-     ...     )
-     >>> df
-       UBIGEO  P1144           DPTO
-    0   10101      1       AMAZONAS
-    1   50101      1       AYACUCHO
-    2  150101      0           LIMA
-    3  170101      1  MADRE DE DIOS
-    4  220101      0     SAN MARTIN
-
+     La función acepta directamente una Serie de Pandas, como se mostró arriba.
+     También acepta valores individuales, aunque pasar la Serie completa es más
+     eficiente y legible.
     """
     return UbigeoConverter.get_departamento(
         ubigeo,
@@ -232,21 +218,9 @@ def get_provincia(
     3    2101      1      AZANGARO
     4    2109      0     SAN ROMAN
 
-    La función acepta como input Series de Pandas, pero también acepta valores individuales.
-    En ese sentido, los siguientes son válidos, pero no recomendados, ya que son más lentos
-    y menos intuitivos que pasar la Serie directamente.
-
-    >>> df["PROVINCIA"] = df["UBIGEO"].apply(get_provincia)
-    >>> df["PROVINCIA"] = df["UBIGEO"].apply(
-    ...     lambda x: get_provincia(x, normalize=True)
-    ... )
-    >>> print(df)
-       UBIGEO  P1144     PROVINCIA
-    0    0805      1      TAYACAJA
-    1    1508      0    HUAROCHIRI
-    2    1703      0     TAHUAMANU
-    3    2101      1      AZANGARO
-    4    2109      0     SAN ROMAN
+    La función acepta directamente una Serie de Pandas, como se mostró arriba.
+    También acepta valores individuales, aunque pasar la Serie completa es más
+    eficiente y legible.
 
     Accediendo a la Serie resultante directamente
 
@@ -258,7 +232,6 @@ def get_provincia(
     3    Huarochirí
     4      Tayacaja
     Name: PROVINCIA, dtype: object
-
     """
     return UbigeoConverter.get_provincia(
         ubigeo,
@@ -355,21 +328,9 @@ def get_distrito(
     3  150140      0   SANTIAGO DE SURCO
     4  200701      1             PARINAS
 
-    La función acepta como input Series de Pandas, pero también acepta valores individuales.
-    En ese sentido, los siguientes son válidos, pero no recomendados, ya que son más lentos
-    y menos intuitivos que pasar la Serie directamente.
-
-    >>> df["DISTRITO"] = df["UBIGEO"].apply(get_distrito)
-    >>> df["DISTRITO"] = df["UBIGEO"].apply(
-    ...     lambda x: get_distrito(x, normalize=True)
-    ... )
-    >>> print(df)
-       UBIGEO  P1144            DISTRITO
-    0   10516      1       SAN CRISTOBAL
-    1   40118      0  SAN JUAN DE SIGUAS
-    2   90111      1    MARISCAL CACERES
-    3  150140      0   SANTIAGO DE SURCO
-    4  200701      1             PARINAS
+    La función acepta directamente una Serie de Pandas, como se mostró arriba.
+    También acepta valores individuales, aunque pasar la Serie completa es más
+    eficiente y legible.
     """
     return UbigeoConverter.get_distrito(
         ubigeo,
@@ -658,7 +619,7 @@ def validate_provincia(
     2      LA MAR
     3     MARAÑÓN
     4    URUBAMBA
-    >>> df["Provincia"] = df["Provincia"].apply(validate_provincia)
+    >>> df["Provincia"] = validate_provincia(df["Provincia"])
     >>> df
         Provincia
     0  Huarochirí
@@ -667,7 +628,7 @@ def validate_provincia(
     3     Marañón
     4    Urubamba
     >>> # Agregar argumentos adicionales
-    >>> df["Provincia"] = df["Provincia"].apply(lambda x: validate_provincia(x, normalize=True))
+    >>> df["Provincia"] = validate_provincia(df["Provincia"], normalize=True)
     >>> df
         Provincia
     0  HUAROCHIRI
@@ -753,7 +714,7 @@ def validate_distrito(
     2      TAMBO
     3     CHOLÓN
     4  CHINCHERO
-    >>> df["Distrito"] = df["Distrito"].apply(validate_distrito)
+    >>> df["Distrito"] = validate_distrito(df["Distrito"])
     >>> df
         Distrito
     0  Antioquia
@@ -762,7 +723,7 @@ def validate_distrito(
     3     Cholón
     4  Chinchero
     >>> # Agregar argumentos adicionales
-    >>> df["Distrito"] = df["Distrito"].apply(lambda x: validate_distrito(x, normalize=True))
+    >>> df["Distrito"] = validate_distrito(df["Distrito"], normalize=True)
     >>> df
         Distrito
     0  ANTIOQUIA

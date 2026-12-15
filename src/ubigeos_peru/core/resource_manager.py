@@ -32,7 +32,7 @@ class ResourceManager:
     @classmethod
     def cargar_diccionario(cls, resource_name: ResourceName) -> dict[str, Any]:
         """
-        Carga un recurso JSON desde el directorio de recursos con lazy loading
+        Carga un recurso JSON desde el directorio de recursos con lazy loading.
 
         Args:
             resource_name: Nombre clave del recurso (debe estar en _RESOURCE_FILES)
