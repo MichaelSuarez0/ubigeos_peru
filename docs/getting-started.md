@@ -21,10 +21,12 @@ Abre tu editor de Python preferido, crea un archivo ``main.py`` file y copia el 
 import pandas as pd
 import ubigeos_peru as ubg
 
-df = pd.DataFrame({
-    "UBIGEO": [10516, 40118, 150140, 151010, 170101, 200701, 220101],
-    "P1144": [1, 0, 1, 1, 0, 1, 0]
-})
+df = pd.DataFrame(
+    {
+        "UBIGEO": [10516, 40118, 150140, 151010, 170101, 200701, 220101],
+        "P1144": [1, 0, 1, 1, 0, 1, 0],
+    }
+)
 print(df)
 ```
 **Resultado:**
