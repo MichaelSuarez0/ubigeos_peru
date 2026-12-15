@@ -32,6 +32,7 @@ from .validations import Validations
 def get_departamento(
     ubigeo: str | int | IntoSeriesT,
     institucion: Literal["inei", "reniec", "sunat"] = "inei",
+    on_error: Literal["raise", "warn", "ignore", "capitalize", "coerce"] = "raise",
     divide_lima: bool = False,
     normalize: bool = False,
 ) -> str | IntoSeriesT:
@@ -44,6 +45,11 @@ def get_departamento(
         Código de ubigeo o columna de un DataFrame con códigos de ubigeo.
     institucion : {"inei", "reniec", "sunat"}, default "inei"
         Institución a utilizar como fuente de datos de ubigeo.
+    on_error : {"raise", "warn", "ignore", "capitalize", "coerce"}, default "raise"
+        Comportamiento cuando el código de ubigeo no existe en la base de datos:
+        "raise" lanza KeyError, "warn" emite un warning y devuelve el código,
+        "ignore" devuelve el código, "capitalize" devuelve el código capitalizado
+        y "coerce" devuelve None.
     divide_lima : bool, default False
         Si es True, se diferencia Lima Región y Lima Metropolitana (el ubigeo debe incluir el código de provincia, mínimo 3 caracteres).
     normalize : bool, default False
@@ -61,7 +67,7 @@ def get_departamento(
     ValueError
         Si el código no contiene el código de provincia (más de 2 caracteres) y se señala with_lima_metro o with_lima_region.
     KeyError
-        Si el código no existe en la base de datos.
+        Si el código no existe en la base de datos y ``on_error="raise"``.
 
     Notes
     -----
@@ -144,6 +150,7 @@ def get_departamento(
     return UbigeoConverter.get_departamento(
         ubigeo,
         institucion=institucion,
+        on_error=on_error,
         divide_lima=divide_lima,
         normalize=normalize,
     )
@@ -498,7 +505,7 @@ def validate_departamento(
     normalize : bool, optional
         Si se cambia a True, retorna el nombre en mayúsculas y sin acentos (ex. JUNIN), por defecto False.
     fuzzy_match : bool, optional
-        Si es True, intenta encontrar coincidencias aproximadas usando fuzzy matching, por defecto True.
+        Si es True, intenta encontrar coincidencias aproximadas usando fuzzy matching, por defecto False.
     on_error : {"raise", "warn", "ignore", "capitalize", "coerce"}, opcional
         Para manejar casos en que el nombre no coincide con ningún departamento; útil para evaluar datos mixtos.
         - `raise`: Lanza una excepción (valor por defecto).
@@ -602,7 +609,7 @@ def validate_provincia(
     normalize : bool, optional
         Si se cambia a True, retorna el nombre en mayúsculas y sin acentos (ex. HUAROCHIRI), por defecto False.
     fuzzy_match : bool, optional
-        Si es True, intenta encontrar coincidencias aproximadas usando fuzzy matching, por defecto True.
+        Si es True, intenta encontrar coincidencias aproximadas usando fuzzy matching, por defecto False.
     on_error : {"raise", "warn", "ignore", "capitalize", "coerce"}, opcional
         Para manejar casos en que el nombre no coincide con ninguna provincia; útil para evaluar datos mixtos.
         - `raise`: Lanza una excepción (valor por defecto).
@@ -697,7 +704,7 @@ def validate_distrito(
     normalize : bool, optional
         Si se cambia a True, retorna el nombre en mayúsculas y sin acentos (ex. ANTIOQUIA), por defecto False.
     fuzzy_match : bool, optional
-        Si es True, intenta encontrar coincidencias aproximadas usando fuzzy matching, por defecto True.
+        Si es True, intenta encontrar coincidencias aproximadas usando fuzzy matching, por defecto False.
     on_error : {"raise", "warn", "ignore", "capitalize", "coerce"}, opcional
         Para manejar casos en que el nombre no coincide con ningún distrito; útil para evaluar datos mixtos.
         - `raise`: Lanza una excepción (valor por defecto).
