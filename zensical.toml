@@ -1,14 +1,16 @@
 [project]
 site_url = "https://michaelsuarez0.github.io/ubigeos_peru/"
-site_name = "Documentación de ubigeos-peru"
-# site_description = "Your project description"
-# site_author = "Your name"
+site_name = "ubigeos_peru"
+site_description = "Convierte códigos de ubigeo del Perú en departamentos, provincias y distritos desde Python, pandas o polars."
+site_author = "Michael Suárez"
 
-# copyright = "Copyright &copy; 2026 Your name"
+copyright = "Copyright &copy; 2026 Michael Suárez · Licencia MIT"
 
-# repo_url = "https://github.com/user/repo"
-# repo_name = "user/repo"
-# edit_uri = "edit/main/docs/"
+repo_url = "https://github.com/MichaelSuarez0/ubigeos_peru"
+repo_name = "MichaelSuarez0/ubigeos_peru"
+edit_uri = "edit/main/docs/"
+
+extra_css = ["stylesheets/extra.css"]
 
 nav = [
   { "Inicio" = "index.md" },
@@ -45,13 +47,14 @@ filters = ["!^_"]
 # extra_javascript = ["javascripts/extra.js"]
 
 [project.theme]
-# variant = "classic"
+variant = "modern"
 # custom_dir = "overrides"
-# favicon = "images/favicon.png"
+logo = "assets/logo.svg"
+favicon = "assets/favicon.svg"
 language = "es"
 features = [
   "announce.dismiss",
-  # "content.action.edit",
+  "content.action.edit",
   # "content.action.view",
   "content.code.annotate",
   "content.code.copy",
@@ -78,31 +81,23 @@ features = [
   # "toc.integrate",
 ]
 
-# logo = "assets/logo.png"
-
 # [project.theme.icon]
 # logo = "lucide/smile"
 
-# [project.theme.font]
-# text = "Inter"
-# code = "Jetbrains Mono"
+[project.theme.font]
+text = "Inter"
+code = "JetBrains Mono"
 
+# Modo oscuro por defecto: la primera paleta (sin media) se aplica al cargar.
 [[project.theme.palette]]
-media = "(prefers-color-scheme)"
-toggle.icon = "lucide/sun-moon"
-toggle.name = "Switch to light mode"
-
-[[project.theme.palette]]
-media = "(prefers-color-scheme: light)"
-scheme = "default"
-toggle.icon = "lucide/sun"
-toggle.name = "Switch to dark mode"
-
-[[project.theme.palette]]
-media = "(prefers-color-scheme: dark)"
 scheme = "slate"
 toggle.icon = "lucide/moon"
-toggle.name = "Switch to system preference"
+toggle.name = "Cambiar a modo claro"
+
+[[project.theme.palette]]
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Cambiar a modo oscuro"
 
 # [[project.extra.social]]
 # icon = "fontawesome/brands/github"
