@@ -66,6 +66,8 @@ class UbigeoConverter:
         ubigeo: nw.Series,
         mapping: dict[str, str],
         provincias: dict[str, str] | None,
+        institucion: str,
+        on_error: Literal["raise", "warn", "ignore", "capitalize", "coerce"],
         normalize: bool,
         divide_lima: bool,
     ) -> nw.Series:
@@ -79,11 +81,14 @@ class UbigeoConverter:
             try:
                 dept = mapping[dept_key]
             except KeyError:
-                raise KeyError(
-                    f"El código de ubigeo {code} no se encontró en la base de datos"
+                dept = assert_error(
+                    on_error,
+                    evaluated=code,
+                    institucion=institucion,
+                    message="El código de ubigeo {} no se encontró en la base de datos de departamentos de {}",
                 )
 
-            if divide_lima and dept == "Lima":
+            if dept is not None and divide_lima and dept == "Lima":
                 if len(code) < 4:
                     raise ValueError(
                         "Para distinguir Lima Metropolitana "
@@ -98,7 +103,7 @@ class UbigeoConverter:
 
                 dept = "Lima Metropolitana" if prov == "Lima" else "Lima Región"
 
-            if normalize:
+            if dept is not None and normalize:
                 dept = eliminar_acentos(dept).upper()
 
             resultado.append(dept)
@@ -122,6 +127,7 @@ class UbigeoConverter:
             "reniec",
             "sunat",
         ] = "inei",
+        on_error: Literal["raise", "warn", "ignore", "capitalize", "coerce"] = "raise",
         divide_lima: bool = False,
         normalize: bool = False,
     ) -> str | IntoSeriesT:
@@ -139,11 +145,14 @@ class UbigeoConverter:
             try:
                 dept = mapping[code[:2]]
             except KeyError:
-                raise KeyError(
-                    f"El código de ubigeo {code} no se encontró en la base de datos"
+                dept = assert_error(
+                    on_error,
+                    evaluated=code,
+                    institucion=institucion,
+                    message="El código de ubigeo {} no se encontró en la base de datos de departamentos de {}",
                 )
 
-            if divide_lima and dept == "Lima":
+            if dept is not None and divide_lima and dept == "Lima":
                 if len(code) < 4:
                     raise ValueError(
                         "Para distinguir Lima Metropolitana "
@@ -154,6 +163,9 @@ class UbigeoConverter:
                 prov = cls._resources._loaded["provincias"][institucion][code[:4]]
 
                 dept = "Lima Metropolitana" if prov == "Lima" else "Lima Región"
+
+            if dept is None:
+                return None
 
             return eliminar_acentos(dept).upper() if normalize else dept
 
@@ -171,6 +183,8 @@ class UbigeoConverter:
             ubigeo,
             mapping_series,
             provincias,
+            institucion,
+            on_error,
             normalize,
             divide_lima,
         )

@@ -56,7 +56,6 @@ class TestGetMacrorregion:
         assert ubg.get_macrorregion("Ucayali", institucion="ceplan") == "Nororiente"
 
 
-
 class TestGetMacrorregionMap:
     pass
 

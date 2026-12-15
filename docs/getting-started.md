@@ -1,4 +1,6 @@
-# Tutorial en 15 minutos
+# Getting started
+
+Tutorial de 15 minutos para comenzar a usar `ubigeos_peru`.
 
 ## Convertir departamentos
 
@@ -19,10 +21,12 @@ Abre tu editor de Python preferido, crea un archivo ``main.py`` file y copia el 
 import pandas as pd
 import ubigeos_peru as ubg
 
-df = pd.DataFrame({
-    "UBIGEO": [10516, 40118, 150140, 151010, 170101, 200701, 220101],
-    "P1144": [1, 0, 1, 1, 0, 1, 0]
-})
+df = pd.DataFrame(
+    {
+        "UBIGEO": [10516, 40118, 150140, 151010, 170101, 200701, 220101],
+        "P1144": [1, 0, 1, 1, 0, 1, 0],
+    }
+)
 print(df)
 ```
 **Resultado:**
@@ -37,7 +41,7 @@ print(df)
 | 200701 | 1     |
 | 220101 | 0     |
 
-Para convertir ubigeos a departamentos, simplemente pasamos la columna (Serie) de ubigeos a `get_departamento`.
+Para convertir ubigeos a departamentos, simplemente pasamos la columna (o serie) de ubigeos a `get_departamento`.
 
 Lo guardamos en una columna nueva para nuestro DataFrame.
 
@@ -102,7 +106,8 @@ print(df)
 
 ### Diferenciar Lima Metropolitana de Lima Región
 
-Por defecto, `get_departamento` no diferencia Lima de Lima Metropolitana o Lima Región, pero podemos cambiar su comportamiento determinado con el argumento `divide_lima`:
+Por defecto, `get_departamento` no diferencia Lima de Lima Metropolitana o Lima Región, 
+pero podemos cambiar su comportamiento determinado con el argumento `divide_lima`:
 
 ```py
 df["DPTO"] = ubg.get_departamento(df["UBIGEO"], divide_lima=True)
@@ -122,7 +127,8 @@ df
 
 ## Convertir provincias y distritos
 
-Convertir provincias y distritos es el mismo procedimiento que convertir departamentos (y los mismos argumentos). Lo único que cambia es el nombre de la función.
+Convertir provincias y distritos es el mismo procedimiento que convertir departamentos 
+(y los mismos argumentos). Lo único que cambia es el nombre de la función.
 
 ```python
 df["PROVINCIA"] = ubg.get_provincia(df["UBIGEO"])
