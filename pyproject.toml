@@ -20,7 +20,6 @@ license = "MIT"
 dependencies = [
     "narwhals>=2.21.0",
     "rapidfuzz",
-    "zensical>=0.0.2",
 ]
 
 classifiers = [
@@ -53,6 +52,12 @@ version_provider = "uv"
 select = ["F", "I", "E"]
 ignore = ["E501"]
 
+[tool.pydocstringformatter]
+style = ["pep257", "numpydoc"]
+max-line-length = 88
+linewrap-full-docstring = false
+exclude = "**/.venv/**,**/site/**,**/tests/**,**/construction/**,**/databases/**,**/resources_readable/**"
+
 [dependency-groups]
 dev = [
   "fastexcel>=0.12.1",
@@ -62,7 +67,9 @@ dev = [
   "beautifulsoup4>=4.14.2",
   "ruff>=0.16.1",
   "ipykernel>=6.31.0",
+  "pydocstringformatter>=0.7.5",
 ]
+docs = ["zensical>=0.1.6; python_version >= '3.11'"]
 test = ["pandas>=2.3.3"]
 
 [project.urls]
