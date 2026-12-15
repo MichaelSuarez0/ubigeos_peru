@@ -52,6 +52,9 @@ version_provider = "uv"
 select = ["F", "I", "E"]
 ignore = ["E501"]
 
+[tool.ruff.format]
+exclude = ["README.md"]
+
 [tool.pydocstringformatter]
 style = ["pep257", "numpydoc"]
 max-line-length = 88
