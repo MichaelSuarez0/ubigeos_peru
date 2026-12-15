@@ -1,8 +1,9 @@
 # API reference
 
-Referencia generada automáticamente desde los docstrings y firmas del paquete
-con [mkdocstrings](https://mkdocstrings.github.io/). Puedes importar todas las
-funciones directamente:
+Referencia generada automáticamente desde los docstrings de todas las funciones
+con [mkdocstrings](https://mkdocstrings.github.io/). Útil para agentes.
+
+Importa la librería de la siguiente forma:
 
 ```py
 import ubigeos_peru as ubg
