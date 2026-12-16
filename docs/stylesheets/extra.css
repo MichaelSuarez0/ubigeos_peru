@@ -700,7 +700,10 @@ body {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(1.4rem, 3vw, 2.6rem);
+  grid-template-areas:
+    "head head"
+    "content code";
+  gap: 1.2rem clamp(1.4rem, 3vw, 2.6rem);
   align-items: center;
   margin: 0.6rem 0 1.4rem;
   padding: clamp(1.4rem, 3.4vw, 2.6rem);
@@ -724,9 +727,16 @@ body {
   content: "";
 }
 
+.ug-hero__head {
+  position: relative;
+  z-index: 1;
+  grid-area: head;
+}
+
 .ug-hero__content {
   position: relative;
   z-index: 1;
+  grid-area: content;
 }
 
 .ug-hero__badge {
@@ -752,7 +762,7 @@ body {
 }
 
 .ug-hero__title {
-  margin: 0 0 0.7rem !important;
+  margin: 0 !important;
   background: var(--ug-gradient);
   background-clip: text;
   color: transparent !important;
@@ -791,6 +801,7 @@ body {
 .ug-hero__code {
   position: relative;
   z-index: 1;
+  grid-area: code;
   overflow: hidden;
   border: 1px solid var(--ug-border-strong);
   border-radius: 0.9rem;
@@ -1044,7 +1055,14 @@ body {
    -------------------------------------------------------------------------- */
 
 @media screen and (max-width: 60em) {
-  .ug-hero,
+  .ug-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "content"
+      "code";
+  }
+
   .ug-install {
     grid-template-columns: minmax(0, 1fr);
   }

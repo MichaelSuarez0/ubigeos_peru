@@ -3117,6 +3117,7 @@ dev = [
 ]
 docs = [
     { name = "mkdocstrings-python", marker = "python_full_version >= '3.11'" },
+    { name = "ruff", marker = "python_full_version >= '3.11'" },
     { name = "zensical", marker = "python_full_version >= '3.11'" },
 ]
 test = [
@@ -3143,6 +3144,7 @@ dev = [
 ]
 docs = [
     { name = "mkdocstrings-python", marker = "python_full_version >= '3.11'", specifier = ">=2.0.11" },
+    { name = "ruff", marker = "python_full_version >= '3.11'", specifier = ">=0.16.1" },
     { name = "zensical", marker = "python_full_version >= '3.11'", specifier = ">=0.1.6" },
 ]
 test = [{ name = "pandas", specifier = ">=2.3.3" }]

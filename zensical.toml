@@ -40,6 +40,7 @@ show_signature_annotations = true
 separate_signature = true
 show_root_heading = true
 show_root_full_path = false
+line_length = 60
 heading_level = 2
 filters = ["!^_"]
 
