@@ -75,6 +75,7 @@ dev = [
 docs = [
     "zensical>=0.1.6; python_version >= '3.11'",
     "mkdocstrings-python>=2.0.11; python_version >= '3.11'",
+    "ruff>=0.16.1; python_version >= '3.11'",
 ]
 test = ["pandas>=2.3.3"]
 

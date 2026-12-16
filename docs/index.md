@@ -1,11 +1,15 @@
 <div class="ug-hero" markdown>
 
-<div class="ug-hero__content" markdown>
+<div class="ug-hero__head" markdown>
 
 Open source · MIT · Python 3.10+
 {: .ug-hero__badge }
 
 # ubigeos_peru { .ug-hero__title }
+
+</div>
+
+<div class="ug-hero__content" markdown>
 
 Convierte códigos de ubigeo del Perú en **departamentos**, **provincias** y
 **distritos** —y viceversa— desde Python, pandas o polars.
