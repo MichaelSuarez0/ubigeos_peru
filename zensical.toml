@@ -43,9 +43,6 @@ show_root_full_path = false
 heading_level = 2
 filters = ["!^_"]
 
-# extra_css = ["stylesheets/extra.css"]
-# extra_javascript = ["javascripts/extra.js"]
-
 [project.theme]
 variant = "modern"
 # custom_dir = "overrides"
@@ -106,6 +103,10 @@ toggle.name = "Cambiar a modo oscuro"
 # [[project.extra.social]]
 # icon = "fontawesome/brands/mastodon"
 # link = "https://fosstodon.org/@user"
+
+[project.extra.analytics]
+provider = "google"
+property = "G-GMX3J1WXXN"
 
 [project.markdown_extensions]
 abbr = {}
