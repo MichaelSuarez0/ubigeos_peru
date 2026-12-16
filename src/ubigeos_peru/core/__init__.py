@@ -118,10 +118,10 @@ def get_departamento(
     3  170101      1  Madre de Dios
     4  220101      0     San Martín
 
-     Podemos personalizar el output con parámetros adicionales
+    Podemos personalizar el output con parámetros adicionales
 
-     >>> df["DPTO"] = ubg.get_departamento(df["UBIGEO"], normalize=True)
-     >>> df
+    >>> df["DPTO"] = ubg.get_departamento(df["UBIGEO"], normalize=True)
+    >>> df
        UBIGEO  P1144           DPTO
     0   10101      1       AMAZONAS
     1   50101      1       AYACUCHO
@@ -129,9 +129,9 @@ def get_departamento(
     3  170101      1  MADRE DE DIOS
     4  220101      0     SAN MARTIN
 
-     La función acepta directamente una Serie de Pandas, como se mostró arriba.
-     También acepta valores individuales, aunque pasar la Serie completa es más
-     eficiente y legible.
+    La función acepta directamente una Serie de Pandas, como se mostró arriba.
+    También acepta valores individuales, aunque pasar la Serie completa es más
+    eficiente y legible.
     """
     return UbigeoConverter.get_departamento(
         ubigeo,
@@ -211,6 +211,7 @@ def get_provincia(
     Podemos personalizar el output con parámetros adicionales
 
     >>> df["PROVINCIA"] = ubg.get_provincia(df["UBIGEO"], normalize=True)
+    >>> df
        UBIGEO  P1144     PROVINCIA
     0    0805      1      TAYACAJA
     1    1508      0    HUAROCHIRI
