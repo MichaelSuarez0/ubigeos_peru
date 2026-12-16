@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="ubigeos_peru">
+  <defs>
+    <linearGradient id="ug-grad" x1="10" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd08a"/>
+      <stop offset=".5" stop-color="#ffa94d"/>
+      <stop offset="1" stop-color="#ff6b5e"/>
+    </linearGradient>
+    <linearGradient id="ug-ink" x1="32" y1="14" x2="32" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b0e13"/>
+      <stop offset="1" stop-color="#1c2430"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="17" fill="url(#ug-grad)"/>
+  <path d="M32 13.5c-7.6 0-13.75 6.15-13.75 13.75 0 10.35 13.75 22.25 13.75 22.25S45.75 37.6 45.75 27.25C45.75 19.65 39.6 13.5 32 13.5Z" fill="url(#ug-ink)"/>
+  <circle cx="32" cy="27" r="5.6" fill="url(#ug-grad)"/>
+  <circle cx="32" cy="27" r="2.1" fill="#0b0e13"/>
+</svg>
