@@ -1,6 +1,6 @@
-# ¿Qué es ubigeos_peru?
+# ¿Qué es ubigeos-peru?
 
-`ubigeos_peru` es una librería de Python de código abierto (licencia MIT) que
+`ubigeos-peru` es una librería de Python de código abierto (licencia MIT) que
 convierte los códigos de ubigeo del Perú en su **departamento**, **provincia** o
 **distrito**, y también hace el proceso inverso: a partir del nombre de una
 ubicación obtiene su código.
