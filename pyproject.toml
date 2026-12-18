@@ -4,7 +4,7 @@ version = "0.2.6"
 description = "Librería de Python que convierte códigos de ubigeo en su correspondiente departamento, provincia o distrito, y viceversa, además de información suplementaria."
 readme = "README.md"
 requires-python = ">=3.9"
-authors = [{ name = "Michael Suárez", email = "a20180264@pucp.edu.pe" }]
+authors = [{ name = "Michael Salvador Suárez Patilongo", email = "a20180264@pucp.edu.pe" }]
 keywords = [
   "ubigeo",
   "peru",

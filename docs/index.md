@@ -5,7 +5,7 @@
 Open source · MIT · Python 3.10+
 {: .ug-hero__badge }
 
-# ubigeos_peru { .ug-hero__title }
+# ubigeos-peru { .ug-hero__title }
 
 </div>
 

@@ -696,6 +696,12 @@ body {
    12. Home: hero, métricas, instalación
    -------------------------------------------------------------------------- */
 
+/* Oculta el botón "Editar esta página" solo en el inicio, donde el hero
+   ocupa el ancho completo del contenido. */
+.md-content__inner:has(> .ug-hero) > .md-content__button {
+  display: none;
+}
+
 .ug-hero {
   position: relative;
   display: grid;
@@ -769,7 +775,8 @@ body {
   font-size: clamp(2.4rem, 5vw, 3.6rem) !important;
   font-weight: 800 !important;
   letter-spacing: -0.055em !important;
-  line-height: 1.02 !important;
+  line-height: 1.05 !important;
+  padding-bottom: 0.1em;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -859,7 +866,7 @@ body {
   border-radius: 0;
   background-color: transparent;
   box-shadow: none;
-  font-size: 0.58rem;
+  font-size: 0.68rem;
   line-height: 1.85;
 }
 
