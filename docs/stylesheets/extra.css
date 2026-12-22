@@ -705,7 +705,7 @@ body {
 .ug-hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   grid-template-areas:
     "head head"
     "content code";
@@ -870,9 +870,38 @@ body {
   line-height: 1.85;
 }
 
-.ug-hero__code .md-clipboard,
+.ug-hero__code .md-code__nav {
+  top: 0.42rem;
+  right: 0.55rem;
+  gap: 0.2rem;
+  padding: 0;
+  background: transparent;
+}
+
 .ug-hero__code .md-code__button {
-  display: none;
+  display: block;
+  width: 1.55em;
+  height: 1.55em;
+  border: 1px solid var(--ug-border);
+  border-radius: 0.35rem;
+  background-color: var(--ug-surface);
+  color: var(--ug-muted);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.ug-hero__code .md-code__button:hover,
+.ug-hero__code .md-code__button.focus-visible {
+  border-color: var(--ug-accent);
+  background-color: var(--ug-accent-soft);
+  color: var(--ug-accent);
+}
+
+.ug-hero__code .md-code__button:after {
+  width: 0.95em;
+  height: 0.95em;
 }
 
 .ug-stats {
